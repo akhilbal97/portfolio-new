@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import Image from "next/image";
 import portrait from "../../public/portrait.png";
 import { profile } from "@/content/profile";
@@ -30,10 +28,6 @@ function Section({
 
 export default function Home() {
   const { links } = profile;
-  // Only show the resume button once the PDF has actually been added to public/.
-  const hasResume = existsSync(
-    join(process.cwd(), "public", profile.resumeUrl.replace(/^\//, "")),
-  );
 
   return (
     <>
@@ -74,16 +68,6 @@ export default function Home() {
               >
                 Get in touch
               </a>
-              {hasResume && (
-                <a
-                  href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:bg-surface"
-                >
-                  Download resume
-                </a>
-              )}
             </div>
           </div>
           <div className="relative aspect-[2/3] w-48 shrink-0 overflow-hidden rounded-2xl bg-black sm:w-64">
